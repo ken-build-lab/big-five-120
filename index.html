@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ビッグファイブ性格検査 120問</title>
+<meta name="description" content="120問に答えて、ビッグファイブの5因子と30の下位尺度を見る性格検査。回答は端末の中だけに保存されます。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ffcf33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf33,#1d1836);--ink:light-dark(#1d1836,#fff4cf);--card:light-dark(#fff,#2b2450);--fill:light-dark(#3d2bb8,#ffcf33);--on:light-dark(#fff,#1d1836);--track:light-dark(#e6e1f5,#463c78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1{font-size:18px;font-weight:900;margin:0}h2{font-size:32px;line-height:1.25;font-weight:900;margin:0}p{margin:0}
+button{font:700 16px/1.3 inherit;font-family:inherit;color:inherit;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:none;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--fill);outline-offset:3px}button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#count{white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#bar{height:12px;border-radius:6px;background:var(--card);margin:12px 0 28px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--fill);transition:width .2s}
+#q{font-size:clamp(28px,7.4vw,46px);line-height:1.3;font-weight:900;min-height:3.9em;display:flex;align-items:center;word-break:auto-phrase}
+#opts{display:grid;gap:10px;margin:16px 0}
+#opts button{background:var(--card);border-color:transparent;text-align:left;min-height:54px;display:flex;gap:14px;align-items:center}
+#opts button b{font-size:20px;width:1em}#opts button[aria-pressed=true]{background:var(--fill);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{font-size:14px;margin-top:20px}
+</style>
+<div class="top"><h1>ビッグファイブ性格検査 120問</h1><span id="count"></span></div>
+<section id="test">
+<div id="bar"><i></i></div>
+<div id="q" aria-live="polite"></div>
+<div id="opts"></div>
+<div class="row"><button id="back">前の問題へ</button><button id="next">次へ</button><button id="tores" hidden>結果に戻る</button></div>
+<p class="note">理想ではなく、普段の自分で答えてください。途中で閉じても、同じ端末なら続きから再開できます。回答はこの端末のブラウザにだけ保存されます。</p>
+</section>
+<style>
+#res h2{margin:20px 0 8px}
+.d{background:var(--card);border-radius:16px;padding:18px;margin-top:16px}
+.d h3{margin:0;font-size:22px;font-weight:900;display:flex;justify-content:space-between;gap:8px}
+.d p{font-size:15px;margin:2px 0 10px}
+.t{height:18px;background:var(--track);border-radius:9px;overflow:hidden}.t i{display:block;height:100%;background:var(--fill)}
+.f{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;margin-top:8px}.f .t{height:8px}.f span:last-child{text-align:right}
+dl{margin:16px 0 4px}dt{font-weight:900;font-size:15px;margin-top:10px}dd{margin:0;font-size:15px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:15px}
+.ck{display:flex;gap:4px 18px;flex-wrap:wrap;margin:8px 0}.ck label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--fill)}
+a.b{font-weight:700;color:inherit;text-decoration:none;min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:10px 16px;display:flex;align-items:center}
+#tores{background:var(--fill);color:var(--on);border-color:transparent}
+#pre{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--track);border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin-top:8px}
+#txt{width:100%;height:140px;font:14px/1.5 monospace;margin-top:12px;border-radius:12px;padding:10px;background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+#copy{background:var(--fill);color:var(--on);border-color:transparent}
+</style>
+<section id="res" hidden>
+<h2>結果</h2><p>各因子は24〜120点（中間72点）、下位尺度は4〜20点（中間12点）です。</p>
+<div class="row"><button id="edit">回答を見直す</button><button id="reset">最初からやり直す</button></div>
+<div id="out"></div>
+<div class="d"><h3>結果を共有する</h3><p>共有する因子を選んでください。気持ちの状態に関わる「神経症傾向」は、最初は外してあります。</p>
+<div class="ck" id="ck"></div><div class="ck"><label><input type="checkbox" id="sub">下位尺度の点数も含める</label></div>
+<div class="row"><button id="share">共有…</button><a class="b" id="mail" href="#">メールで送る</a><button id="copy">文章をコピー</button></div>
+<p id="msg" role="status" style="margin-top:10px"></p>
+<textarea id="txt" readonly hidden aria-label="共有する文章"></textarea>
+<p style="margin-top:10px">メールアプリの文字数制限を避けるため、「メールで送る」は点数だけの短い本文になります。解説も送るときは「共有」か「文章をコピー」を使ってください。</p>
+<details><summary>共有される文章を確認する</summary><div id="pre"></div></details></div>
+<p class="note">「低め・中間・高め」は尺度の中間点から見た位置で、日本人の平均と比べたものではありません。診断ではなく、自己理解の目安です。高い・低いに良し悪しはありません。解説とヒントは一般的な傾向をもとにこのページ用に書いたもので、検査の公式な解釈ではありません。採用や人事評価には使わないでください。</p>
+</section>
+<p class="note">出典：IPIP-NEO-120（Johnson, 2014／International Personality Item Pool、パブリックドメイン）。日本語訳はオープンソースの b5-johnson-120-ipip-neo-pi-r（MIT License, © 2017 Geir Gåsodden）を一部修正したもので、標準化された日本語版ではありません。</p>
+</main><script>{
+const Q=[
+["N",1,1,"心配性だ"],
+["E",1,1,"友達を作るのは簡単だ"],
+["O",1,1,"想像力が豊かだ"],
+["A",1,1,"他人を信頼するほうだ"],
+["C",1,1,"物事をうまくやり遂げるほうだ"],
+["N",2,1,"短気だ"],
+["E",2,1,"大きなパーティが好きだ"],
+["O",2,1,"芸術は重要だと思う"],
+["A",2,0,"自分のために他人を利用するほうだ"],
+["C",2,1,"きれい好きだ"],
+["N",3,1,"憂鬱な気分になることが多い"],
+["E",3,1,"自分から主導権を握るほうだ"],
+["O",3,1,"感情を強く感じるほうだ"],
+["A",3,1,"人助けが好きだ"],
+["C",3,1,"約束は守るほうだ"],
+["N",4,1,"自分から人に近づくのは苦手だ"],
+["E",4,1,"いつも忙しいほうだ"],
+["O",4,1,"いつも同じよりも変化に富むことを好む"],
+["A",4,0,"言い争いや勝負ごとの対決が大好きだ"],
+["C",4,1,"一生懸命に働くほうだ"],
+["N",5,1,"食べすぎや飲みすぎなど、度を越しがちだ"],
+["E",5,1,"刺激的なことが大好きだ"],
+["O",5,1,"難しい読み物が好きだ"],
+["A",5,0,"自分は他人よりも優れていると思う"],
+["C",5,1,"いつも準備万端だ"],
+["N",6,1,"慌てやすい"],
+["E",6,1,"周りに喜びをふりまくほうだ"],
+["O",6,1,"選挙ではリベラルな候補者に投票するほうだ"],
+["A",6,1,"ホームレスには同情する"],
+["C",6,0,"考えなしに行動しがちだ"],
+["N",1,1,"最悪の結果を恐れがちだ"],
+["E",1,1,"人が周りにいると安心できる"],
+["O",1,1,"突飛な空想にふけるのが好きだ"],
+["A",1,1,"人はみな善意を持っていると思う"],
+["C",1,1,"自分のすることでは優れた結果を出す"],
+["N",2,1,"すぐにイライラする"],
+["E",2,1,"パーティでは色々な人と話すほうだ"],
+["O",2,1,"他人が気づかないことに美しさを見出すほうだ"],
+["A",2,0,"人より先に行くためなら、ずるもする"],
+["C",2,0,"ものを所定の位置に戻すことを忘れがちだ"],
+["N",3,1,"自分が嫌いだ"],
+["E",3,1,"人を引っ張ろうとするほうだ"],
+["O",3,1,"他人の感情を自分のことのように感じる"],
+["A",3,1,"他人のことを気にかけるほうだ"],
+["C",3,1,"本当のことを言うほうだ"],
+["N",4,1,"自分が注目を浴びることを恐れている"],
+["E",4,1,"いつも動き回っている"],
+["O",4,0,"知っている世界から出たくない"],
+["A",4,0,"他人を怒鳴りがちだ"],
+["C",4,1,"求められている以上のことをしがちだ"],
+["N",5,0,"羽目を外すことはめったにない"],
+["E",5,1,"冒険を求めている"],
+["O",5,0,"哲学的な議論は避けがちだ"],
+["A",5,0,"自分を高く評価している"],
+["C",5,1,"自分の計画はうまく実行できるほうだ"],
+["N",6,1,"出来事に圧倒されがちだ"],
+["E",6,1,"楽しいことがたくさんある"],
+["O",6,1,"絶対的な善悪は存在しないと思う"],
+["A",6,1,"自分よりも恵まれない人に同情する"],
+["C",6,0,"衝動的な意思決定をしがちだ"],
+["N",1,1,"さまざまなことに対して不安がある"],
+["E",1,0,"他人との接触を避けがちだ"],
+["O",1,1,"空想することが好きだ"],
+["A",1,1,"人々が言うことは信じるほうだ"],
+["C",1,1,"仕事はスムーズにこなすほうだ"],
+["N",2,1,"キレやすいほうだ"],
+["E",2,0,"一人でいることを好む"],
+["O",2,0,"詩は好きではない"],
+["A",2,0,"他人を利用しがちだ"],
+["C",2,0,"自分の部屋は散らかりがちだ"],
+["N",3,1,"気分が沈んでいることが多い"],
+["E",3,1,"その場を取り仕切るほうだ"],
+["O",3,0,"自分の感情の変化に疎いほうだ"],
+["A",3,0,"他人の気持ちに無頓着だ"],
+["C",3,0,"規則を破りがちだ"],
+["N",4,1,"友達といるときしか安心できない"],
+["E",4,1,"自由時間にはたくさんのことをするほうだ"],
+["O",4,0,"変化を好まない"],
+["A",4,0,"人をけなしがちだ"],
+["C",4,0,"必要最低限のことだけをするほうだ"],
+["N",5,0,"誘惑に打ち勝つことは簡単だ"],
+["E",5,1,"無茶をすることは楽しい"],
+["O",5,0,"抽象的な考えを理解することは難しい"],
+["A",5,0,"自分はなかなか優れた人間だと思う"],
+["C",5,0,"時間を浪費しがちだ"],
+["N",6,1,"物事の対処ができないと感じる"],
+["E",6,1,"人生が大好きだ"],
+["O",6,0,"選挙では保守派の候補者に投票するほうだ"],
+["A",6,0,"他人の問題には興味がないほうだ"],
+["C",6,0,"慌てて行動しがちだ"],
+["N",1,1,"ストレスを感じやすい"],
+["E",1,0,"他人と距離をとりがちだ"],
+["O",1,1,"思索に耽ることが好きだ"],
+["A",1,0,"他人は信用しないほうだ"],
+["C",1,1,"要領が良いほうだ"],
+["N",2,0,"簡単にイライラしないほうだ"],
+["E",2,0,"人混みを避けがちだ"],
+["O",2,0,"美術館に行っても楽しめない"],
+["A",2,0,"他人の計画を妨害しがちだ"],
+["C",2,0,"自分の所有物を放置しがちだ"],
+["N",3,0,"今の自分に満足している"],
+["E",3,0,"他人が導いてくれるのを待ちがちだ"],
+["O",3,0,"感情的になる人を理解できない"],
+["A",3,0,"他人のために時間はかけないほうだ"],
+["C",3,0,"約束を反故にしがちだ"],
+["N",4,0,"人付き合いの難しい場面でも動じない"],
+["E",4,0,"気楽にやることが好きだ"],
+["O",4,0,"伝統的なやり方に固執しがちだ"],
+["A",4,0,"他人に仕返しをしがちだ"],
+["C",4,0,"仕事にあまり時間や労力をかけない"],
+["N",5,0,"欲求をコントロールできるほうだ"],
+["E",5,1,"羽目を外して大騒ぎするほうだ"],
+["O",5,0,"理論的な議論には興味がないほうだ"],
+["A",5,0,"自分の長所を自慢しがちだ"],
+["C",5,0,"やるべきことに取りかかるのが苦手だ"],
+["N",6,0,"プレッシャーの中でも落ち着いていられる"],
+["E",6,1,"人生を肯定的に見るほうだ"],
+["O",6,0,"犯罪には厳しくあるべきだと思う"],
+["A",6,0,"貧しい人のことは考えないようにしている"],
+["C",6,0,"考えなしに行動するほうだ"]];
+const L=['まったく当てはまらない','あまり当てはまらない','どちらとも言えない','やや当てはまる','とても当てはまる'];
+const D=[['O','開放性','新しい考えや体験、芸術への関心',['想像力','芸術への関心','感情の豊かさ','冒険心','知的好奇心','慣習にとらわれない']],
+['C','誠実性','計画性、自制心、責任感',['自己効力感','整然さ','責任感','達成への努力','自己規律','慎重さ']],
+['E','外向性','社交性、活発さ、刺激を求める傾向',['親しみやすさ','社交性','主張性','活動性','刺激を求める','明るさ']],
+['A','協調性','信頼、思いやり、協力的な姿勢',['信頼','率直さ','利他性','協力','謙虚さ','共感']],
+['N','神経症傾向','不安やストレスの感じやすさ',['不安','怒り','落ち込みやすさ','自意識','衝動性','ストレスへの弱さ']]];
+// 因子ごとの読み方 [特徴, 強み, 注意点とヒント, 周りの人へ]
+const T={
+O:{高め:['新しい考えや体験に惹かれ、物事を多角的に見る傾向があります。','発想の幅が広く、前例のない課題や学び直しに強みが出やすいです。','興味が広がりすぎて、仕上げが後回しになることがあります。着手する数を絞り、「ここまでで完了」を先に決めると形になりやすくなります。','背景や「なぜ」から話すと、力を発揮しやすいです。'],
+中間:['新しさと慣れたやり方を、場面に応じて使い分ける傾向があります。','斬新な案と現実的な案の橋渡し役になりやすいです。','どちらにも寄れるぶん、立場が曖昧に見えることがあります。今は「試す段階」か「固める段階」かを言葉にすると伝わりやすくなります。','新しい案には、目的と実例を添えると話が進みやすいです。'],
+低め:['実績のある方法や、具体的で現実的な話を好む傾向があります。','地に足のついた判断と、安定した運用に強みが出やすいです。','変化の利点を見落とすことがあります。小さく期限付きで試すと、負担を抑えて判断材料が得られます。','抽象論より、具体例や手順を示すと伝わりやすいです。']},
+C:{高め:['計画的で、決めたことを着実にやり遂げる傾向があります。','期限や品質が問われる仕事で、信頼を得やすいです。','完璧を求めて抱え込みやすい面があります。「80点で出してよいもの」を先に決め、人に任せる範囲も作ると続けやすくなります。','急な変更は、理由と優先順位をセットで伝えると助かります。'],
+中間:['必要な場面では計画的に動き、それ以外は柔軟に構える傾向があります。','状況に合わせて、段取りと臨機応変さを切り替えられます。','関心の薄い作業が後回しになりがちです。期限を早めに置く、最初の5分だけ手をつけるなどの工夫が合います。','重要度と期限をはっきり伝えると、力の配分がしやすくなります。'],
+低め:['型に縛られず、その場の状況に合わせて動く傾向があります。','予定外の出来事や方針変更に、柔軟に対応しやすいです。','抜け漏れや先延ばしが起きやすい面があります。意志に頼らず、リマインダーやチェックリストなどの仕組みに任せるのが近道です。','大きな依頼は、小さな区切りと中間の期限があると進めやすいです。']},
+E:{高め:['人との交流や活動から活力を得やすい傾向があります。','場を動かし、周囲を巻き込む役割で強みが出やすいです。','話すことが先に立ち、静かな人の意見を拾い損ねることがあります。会議では、先に相手の考えを聞く時間を作ると効果的です。','考えを話しながらまとめる場があると、動きやすいです。'],
+中間:['人と関わる時間と一人の時間の、両方を必要とする傾向があります。','話し手にも聞き手にも回りやすいです。','どちらかに偏った日が続くと疲れやすいかもしれません。予定を組むとき、交流と集中の時間を交互に置くのも一案です。','会話と文章、どちらの連絡も使いやすいです。'],
+低め:['少人数や一人の環境で、落ち着いて力を出す傾向があります。','深く集中する仕事や、じっくり聞く役割で強みが出やすいです。','考えがあっても周りに伝わっていないことがあります。会議前に要点を書いて共有しておくと、発言の負担を減らせます。','急に意見を求めるより、議題を先に渡してもらえると助かります。']},
+A:{高め:['相手を信頼し、協力や思いやりを大切にする傾向があります。','支え合う関係づくりや、対立の調整で強みが出やすいです。','頼まれごとを断れず、本音を飲み込むことがあります。即答せず「確認して返事します」と間を置くと、無理を減らせます。','遠慮していないか、時々確認してもらえると助かります。'],
+中間:['協力しつつ、必要なときは自分の意見も通す傾向があります。','協調と率直さのバランスを取りやすいです。','相手によって態度が違うと受け取られることがあります。譲れる点と譲れない点を先に示すと誤解を防げます。','率直な相談も、協力のお願いも受け止めやすいです。'],
+低め:['相手に合わせるより、率直さや自分の判断を優先する傾向があります。','問題点の指摘や交渉など、言いにくいことを言う場面で強みが出やすいです。','意図せず冷たく受け取られることがあります。指摘の前に、相手の意図や良い点を一言確認すると、内容が届きやすくなります。','遠回しにせず、結論と根拠を率直に伝えてもらえると話が早いです。']},
+N:{高め:['不安やストレスを感じ取りやすく、気持ちが揺れやすい傾向があります。','リスクや違和感に早く気づき、事前の備えに生かせることがあります。','心配が頭の中で繰り返されやすい面があります。書き出して「今できる一手」だけ決めると区切りをつけやすくなります。つらさが続くときは性格のせいと片づけず、専門家への相談も選択肢です。','曖昧な状態が負担になりやすいので、見通しや状況を早めに共有してもらえると助かります。'],
+中間:['ストレスを感じることはあっても、多くの場面では立て直せる傾向があります。','適度な緊張感と落ち着きの両方を持ちやすいです。','負荷が重なると、普段より余裕を失うことがあります。自分の疲れのサインを一つ知っておくと、早めに休めます。','忙しい時期には、負荷の状況を聞いてもらえると助かります。'],
+低め:['緊張する場面でも、落ち着きを保ちやすい傾向があります。','トラブル時に、冷静な判断役になりやすいです。','危険の兆しや周囲の不安を軽く見ることがあります。「最悪の場合どうなるか」を一度確認し、不安を訴える人の話も聞くと補えます。','深刻さが伝わりにくいことがあるので、緊急度は明確に伝えてください。']}};
+// 下位尺度 [高め, 低め]
+const F={
+O:[['頭の中でアイデアやイメージを広げるのが得意です。','空想より、目の前の事実に意識が向きます。'],['美しさや表現の工夫に目が留まりやすいです。','見た目や芸術性より、実用性を重視しやすいです。'],['自分の感情の動きをはっきり感じ取ります。','感情に気づきにくいことがあるので、体の疲れも手がかりになります。'],['変化や初めての体験を楽しみやすいです。','慣れた環境で力を出しやすく、変化には準備の時間が役立ちます。'],['抽象的な議論や難しい題材を楽しめます。','理屈より、具体例や実践から学ぶほうが合いやすいです。'],['慣習や権威を、そのまま受け入れず問い直しやすいです。','伝統や既存のルールを尊重しやすいです。']],
+C:[['「やればできる」という手応えを持ちやすいです。','実力より低く自己評価している可能性もあります。できたことの記録が役立ちます。'],['整った環境や手順を好みます。','散らかりが気になりにくいので、物や情報の定位置を決めると探す手間が減ります。'],['約束や規則を重んじます。','規則より状況判断を優先しやすく、約束は書き残すと安心です。'],['高い目標に向けて力を注ぎやすいです。休む予定も先に入れましょう。','必要以上に頑張りすぎません。関心の持てる目標があると動きやすくなります。'],['気が進まない作業も始めて続けられます。','着手に時間がかかりやすいので、最初の一歩を小さくするのが有効です。'],['決める前によく考えます。期限を決めると迷いすぎを防げます。','決断が速い反面、早まりやすいので、大事な判断は一晩置くと安全です。']],
+E:[['初対面でも打ち解けやすいです。','親しくなるまで時間をかけるほうです。'],['にぎやかな場や大人数を楽しめます。','大人数より、一人や少人数の時間を好みます。'],['自分から主導権を取りやすいです。','人に任せて支えるほうが自然です。言いたいことは早めに伝えましょう。'],['予定が詰まっていても活発に動きます。','ゆったりしたペースを好みます。'],['刺激や挑戦を求めやすいです。','穏やかで予測できる環境を好みます。'],['明るい気持ちを感じ、表に出しやすいです。','喜びを控えめに表すほうなので、感謝や満足は言葉にすると伝わります。']],
+A:[['人の善意を信じやすいです。大事な約束は確認も忘れずに。','慎重に相手を見極めます。確認が疑いに見えないよう、理由を添えると円滑です。'],['駆け引きをせず、正直に人と接します。','目的のために駆け引きを使いやすい面があります。意図を先に明かすと信頼を保てます。'],['人の役に立つことに喜びを感じます。','自分の時間や境界線を守るほうです。'],['争いを避け、穏やかに解決しようとします。','対立をいとわず言い返しやすいので、返信前に少し間を置くと安全です。'],['自分を控えめに見せます。成果は事実として伝えて構いません。','自分の長所に自信があり、アピールできます。'],['困っている人の状況に心が動きやすいです。','感情より、事実や公平さで判断しやすいです。']],
+N:[['先のことを心配しやすい一方、備えにも気づきやすいです。','先の心配にとらわれにくいです。'],['いら立ちを感じやすいので、その場を少し離れる工夫が役立ちます。','腹を立てにくく、落ち着いて対応できます。'],['気分が沈みやすい時期かもしれません。続くようなら、一人で抱えず相談してください。','気分が沈み込みにくいです。'],['人の目が気になりやすいです。慣れた相手や事前準備が支えになります。','人前や慣れない場面でも、あまり気後れしません。'],['欲求を抑えにくい場面があるので、誘惑を遠ざける環境づくりが有効です。','目先の欲求を抑えやすいです。'],['負荷が重なると圧倒されやすいので、早めに助けを求めるのが得策です。','プレッシャーの中でも落ち着いて動けます。']]};
+const $=i=>document.getElementById(i),K='ipip120-ja';let a=[],i=0,lock=false,arm=0;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({a,i}))}catch(e){}};
+const band=m=>m<2.5?'低め':m>3.5?'高め':'中間';
+const sum=(d,f)=>Q.reduce((s,q,n)=>s+(q[0]===d&&(!f||q[1]===f)?(q[2]?a[n]:6-a[n]):0),0);
+const w=(v,n)=>((v-n)/(4*n)*100).toFixed(1);
+$('opts').innerHTML=L.map((t,n)=>`<button id="o${n+1}"><b>${n+1}</b>${t}</button>`).join('');
+const notes=(d,fs)=>{const x=fs.map((f,k)=>{const b=band(sum(d,k+1)/4);return b==='中間'?'':`<dt>${f}：${b}</dt><dd>${F[d][k][b==='高め'?0:1]}</dd>`}).join('');return x?`<details open><summary>特徴が出た下位尺度</summary><dl style="margin-top:0">${x}</dl></details>`:''};
+$('ck').innerHTML=D.map(([d,n])=>`<label><input type="checkbox" id="k${d}"${d==='N'?'':' checked'}>${n}</label>`).join('');
+const text=full=>{const p=D.filter(([d])=>$('k'+d).checked);if(!p.length)return '';
+ return 'ビッグファイブ性格検査（120問）の結果\n各因子24〜120点、中間72点\n\n'+p.map(([d,n,,fs])=>{const s=sum(d),b=band(s/24),t=T[d][b];
+  return `${full?'■ ':''}${n}：${s}点（${b}）`+(full?`\n特徴：${t[0]}\n強み：${t[1]}\n注意点：${t[2]}\n周りの人へ：${t[3]}`:'')+($('sub').checked&&full?'\n下位尺度（4〜20点）：'+fs.map((f,k)=>f+sum(d,k+1)).join('、'):'')}).join(full?'\n\n':'\n')+(full?'\n\n※自己理解の目安です。診断や人事評価には使えません。':'')};
+function sync(){const t=text(true);$('pre').textContent=t||'因子を1つ以上選んでください。';$('share').disabled=$('copy').disabled=!t;$('mail').hidden=!t;$('share').hidden=!navigator.share;$('txt').hidden=true;$('msg').textContent='';
+ $('mail').href='mailto:?subject='+encodeURIComponent('ビッグファイブ性格検査の結果')+'&body='+encodeURIComponent(text(false).replace(/\n/g,'\r\n'))}
+$('ck').onchange=$('sub').onchange=sync;
+function manual(m){$('txt').value=text(true);$('txt').hidden=false;$('txt').select();$('msg').textContent=m}
+function show(){const done=i>=120;$('test').hidden=done;$('res').hidden=!done;
+ if(done){$('count').textContent='120問 回答済み';$('txt').hidden=true;$('msg').textContent='';arm=0;$('reset').textContent='最初からやり直す';
+  $('out').innerHTML=D.map(([d,n,p,fs])=>{const s=sum(d);return `<div class="d"><h3><span>${n}</span><span>${s}点・${band(s/24)}</span></h3><p>${p}</p><div class="t"><i style="width:${w(s,24)}%"></i></div><dl>${['特徴','強み','注意点とヒント','周りの人へ'].map((h,k)=>`<dt>${h}</dt><dd>${T[d][band(s/24)][k]}</dd>`).join('')}</dl>${fs.map((f,k)=>{const v=sum(d,k+1);return `<div class="f"><span>${f}</span><div class="t"><i style="width:${w(v,4)}%"></i></div><span>${v} ${band(v/4)}</span></div>`}).join('')}${notes(d,fs)}</div>`}).join('');sync();return}
+ $('count').textContent=`${i+1} / 120`;$('bar').firstChild.style.width=a.filter(x=>x).length/1.2+'%';$('q').textContent=Q[i][3];
+ for(let n=1;n<6;n++)$('o'+n).setAttribute('aria-pressed',a[i]===n);$('back').disabled=!i;$('next').disabled=!a[i];$('tores').hidden=a.filter(x=>x).length<120}
+function pick(n){if(lock||i>=120)return;lock=true;a[i]=n;save();show();setTimeout(()=>{i++;lock=false;document.activeElement?.blur();save();show();if(i>=120)scrollTo(0,0)},160)}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.id[1])};
+$('back').onclick=()=>{if(!lock&&i){i--;save();show()}};$('next').onclick=()=>{if(!lock&&a[i]){i++;save();show()}};
+$('tores').onclick=()=>{if(lock)return;i=120;save();show();scrollTo(0,0)};
+$('edit').onclick=()=>{i=0;save();show();scrollTo(0,0)};
+$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent='本当に消す？もう一度押す';return}a=[];i=0;save();show();scrollTo(0,0)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(true));$('msg').textContent='コピーしました。メールやチャットに貼り付けてください。'}catch(e){manual('下の文章を選択してコピーしてください。')}};
+$('share').onclick=async()=>{try{await navigator.share({title:'ビッグファイブ性格検査の結果',text:text(true)})}catch(e){if(e.name!=='AbortError')manual('この画面では共有メニューを開けません。下の文章をコピーしてください。')}};
+$('mail').onclick=()=>{$('msg').textContent='メールアプリが開かないときは「文章をコピー」を使ってください。'};
+addEventListener('keydown',e=>{if(/^[1-5]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!$('test').hidden)pick(+e.key)});
+const start=d=>{let s=d;if(!s?.a)try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(Array.isArray(s?.a)){a=s.a;i=Math.min(120,s.i|0)}show()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({a,i}));h?.ready?h.ready(start):start(h?.data??{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
